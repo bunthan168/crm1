@@ -49,3 +49,40 @@ class MenuDetail(models.Model):
    
    
 
+class Category(models.Model):
+    category_name = models.CharField(max_length=200, null=True)
+    category_image = models.ImageField(upload_to='images/Categories/',null=True,blank=True)
+    def __str__(self):        
+        return self.category_name
+    
+class Product(models.Model):
+    product_name = models.CharField(max_length=200, null=True)
+    category_id= models.ForeignKey(Category, on_delete=models.CASCADE, null=True)
+    price = models.CharField(max_length=200, null=True)
+    product_description =  RichTextUploadingField(null=True)
+    weight = models.CharField(max_length=200, null=True)
+    availability = models.CharField(max_length=200, null=True)
+    shipping = models.CharField(max_length=200, null=True)
+    product_image = models.ImageField(upload_to='images/Products/',null=True,blank=True)
+    product_date = models.DateTimeField(auto_now_add=True, null=True)
+    def __str__(self):        
+        return self.product_name
+    
+class ProductDetail(models.Model):
+    product_detail_name = models.CharField(max_length=200, null=True)
+    product_id = models.ForeignKey(Product, on_delete=models.CASCADE, null=True)
+    description =  RichTextUploadingField(null=True)
+    information = RichTextUploadingField(null=True)
+    reviews = RichTextUploadingField(null=True)
+    product_detail_date = models.DateTimeField (auto_now_add=True, null=True)
+       
+    def __str__(self):        
+        return self.product_detail_name
+    
+class ProductDetailImage(models.Model):
+    product_detail_image_name = models.CharField(max_length=200, null=True)
+    product_id = models.ForeignKey(Product, on_delete=models.CASCADE, null=True)
+    product_detail_image = models.ImageField(upload_to='images/productDetail/',null=True,blank=True)
+    image_date = models.DateTimeField(auto_now_add=True, null=True)
+    def __str__(self):        
+        return self.product_detail_image_name

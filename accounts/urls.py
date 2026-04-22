@@ -5,7 +5,7 @@ from .import views
 
 urlpatterns = [
     path('', views.Index),
-    path('MenuDetail/', views.MenuDetailFunction),
+    path('MenuDetail/<int:pk>/', views.MenuDetailFunction),
  
 ]
 
