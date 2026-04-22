@@ -1,0 +1,85 @@
+{% load static %}
+
+<!doctype html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title></title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    {% include 'accounts/header.html' %}
+
+   
+
+ 
+
+  </head>
+  <body>
+
+    <div class="container">
+
+      <div class="row">
+        <div class="col-lg-12">
+
+       {% include 'accounts/banner.html' %}
+
+        </div>
+      </div>
+
+       <div class="row">
+        <div class="col-lg-12">
+
+     {% include 'accounts/menu.html' %}
+
+
+        </div>
+      </div>
+
+
+
+
+       <div class="row">
+        <div class="col-lg-12">
+
+   {% include 'accounts/slideshow.html' %}
+
+
+
+        </div>
+      </div>
+
+    <div class="row">
+        <div class="col-lg-2">
+
+  
+            {% include 'accounts/lefbar.html' %}
+
+        </div>
+        <div class="col-lg-8">MAIN CONTENTS</div>
+        <div class="col-lg-2">
+
+
+         
+            {% include 'accounts/rightbar.html' %}
+
+        </div>
+      </div>
+
+        <div class="row">
+        <div class="col-lg-12">
+
+
+      {% include 'accounts/footer.html' %}
+
+
+
+        </div>
+      </div>
+
+    </div>
+
+  </body>
+</html>
